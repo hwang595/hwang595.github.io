@@ -115,6 +115,12 @@ redirect_from:
       {% endif %}
     {% endfor %}
   </div>
+  {% if group.sponsors.size > 0 %}
+  <div class="home-sponsors">
+    <a href="{{ '/group/#sponsors' | relative_url }}">Research sponsors</a>
+    {% include group-sponsors.html compact=true %}
+  </div>
+  {% endif %}
 </section>
 
 <section class="home-section" id="teaching">

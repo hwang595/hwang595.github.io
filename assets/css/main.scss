@@ -676,6 +676,7 @@ td > code:after,
 
 .publication-card__details-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin-top: 0.72rem;
   padding: 0.85rem 0.95rem;
@@ -717,6 +718,7 @@ td > code:after,
 }
 
 .publication-card__bibtex pre {
+  box-sizing: border-box;
   max-width: 100%;
   margin: 0.58rem 0 0;
   padding: 0.78rem;
@@ -727,6 +729,11 @@ td > code:after,
   color: #1f2937;
   font-size: 0.72rem;
   line-height: 1.5;
+
+  code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }
 
 .publication-card__copy {
@@ -781,6 +788,74 @@ td > code:after,
     margin: 0.18rem 0 0;
     color: #475569;
     font-size: 0.92rem;
+  }
+}
+
+.home-sponsors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.15rem;
+  font: 700 0.84rem $header-font-family;
+
+  > a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+
+#sponsors {
+  scroll-margin-top: 5rem;
+}
+
+.group-sponsors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    flex: 1 1 19rem;
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font: 700 0.94rem/1.3 $header-font-family;
+  }
+
+  img {
+    width: 5.2rem;
+    height: 3.7rem;
+    object-fit: contain;
+    flex: none;
+  }
+
+  small {
+    display: block;
+    margin-top: 0.22rem;
+    color: #475569;
+    font-size: 0.82rem;
+    font-weight: 400;
+  }
+
+  &--compact {
+    gap: 1rem;
+
+    li {
+      flex: none;
+    }
+
+    img {
+      width: 4.2rem;
+      height: 2.7rem;
+    }
   }
 }
 

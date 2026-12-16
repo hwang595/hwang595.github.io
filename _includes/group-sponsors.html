@@ -1,0 +1,13 @@
+<ul class="group-sponsors{% if include.compact %} group-sponsors--compact{% endif %}">
+  {% for sponsor in site.data.group.sponsors %}
+    <li>
+      <a href="{{ sponsor.url | escape }}">
+        <img src="{{ sponsor.logo | relative_url }}" loading="lazy"
+          {% if include.compact %}alt="{{ sponsor.name | escape }}"{% else %}alt="" aria-hidden="true"{% endif %}>
+        {% unless include.compact %}
+          <span>{{ sponsor.name | escape }}<small>{{ sponsor.support | escape }}</small></span>
+        {% endunless %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

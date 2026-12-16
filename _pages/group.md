@@ -116,6 +116,16 @@ og_image_alt: "RAISL group at Rutgers Computer Science"
     </div>
   </section>
 
+  {% if group.sponsors.size > 0 %}
+  <section class="group-section" id="sponsors">
+    <div class="group-section__header">
+      <h2>Research Sponsors</h2>
+      <p>We thank the following organizations for supporting research at RAISL.</p>
+    </div>
+    {% include group-sponsors.html %}
+  </section>
+  {% endif %}
+
   <section class="group-section" id="join">
     <div class="group-section__header">
       <p class="group-eyebrow">Join us</p>
@@ -156,6 +166,17 @@ og_image_alt: "RAISL group at Rutgers Computer Science"
     "name": "Rutgers University"
   },
   "email": {{ group.identity.email | prepend: "mailto:" | jsonify }},
+  {% if group.sponsors.size > 0 %}
+  "sponsor": [
+    {% for sponsor in group.sponsors %}
+      {
+        "@type": "Organization",
+        "name": {{ sponsor.name | jsonify }},
+        "url": {{ sponsor.url | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  {% endif %}
   "member": [
     {% for person in group.people %}
       {
