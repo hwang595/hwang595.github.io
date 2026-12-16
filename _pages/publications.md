@@ -70,7 +70,7 @@ author_profile: true
   </div>
 
   <p class="publication-result-count" aria-live="polite">
-    Showing <strong data-publication-count>{{ publications | size }}</strong> publications, including accepted papers. Technical reports are listed separately below and are not filtered.
+    Showing <strong data-publication-count>{{ publications | size }}</strong> publications. Technical reports are listed separately below and are not filtered.
   </p>
 
   <div class="publication-no-results" data-publication-empty hidden>

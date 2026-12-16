@@ -44,7 +44,7 @@
 {% endif %}
 {% capture action_search %}{% for action in pub_links %} {{ action.label }}{% endfor %}{% for highlight in pub_highlights %} {{ highlight }}{% endfor %}{% endcapture %}
 {% assign topic_search = pub_topics | join: " " %}
-{% assign pub_search = pub.title | append: " " | append: pub_venue | append: " " | append: pub.excerpt | append: " " | append: action_search | append: " " | append: topic_search | strip_html | downcase %}
+{% assign pub_search = pub.title | append: " " | append: pub_venue | append: " " | append: pub.excerpt | append: " " | append: pub.summary | append: " " | append: pub.doi | append: " " | append: action_search | append: " " | append: topic_search | strip_html | downcase %}
 {% capture topic_slugs %}{% for topic in pub_topics %}{{ topic | slugify }} {% endfor %}{% endcapture %}
 {% assign primary_link = pub.link | default: pub.paperurl %}
 {% assign primary_link_label = pub.link_label | default: "Paper" %}
@@ -128,6 +128,11 @@
         <section class="publication-card__detail-section">
           <h4>Abstract</h4>
           <div>{{ pub.abstract | markdownify }}</div>
+        </section>
+      {% elsif pub.summary %}
+        <section class="publication-card__detail-section">
+          <h4>Summary</h4>
+          <div>{{ pub.summary | markdownify }}</div>
         </section>
       {% endif %}
 

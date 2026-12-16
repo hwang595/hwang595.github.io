@@ -49,14 +49,24 @@ journals.each do |doc|
   check(cards.size == 1, "Journal article must appear exactly once in the filtered list: #{doc.slug}")
   check(cards.first.ancestors.any? { |node| node["id"] == "journal-papers" }, "Journal article is outside its section")
   check(cards.first.at(".pub-badge--journal"), "Missing journal classification")
-  next unless PublicationTools.accepted_journal?(metadata)
-
-  check(cards.first.at(".publication-card__status").text.include?("Publication forthcoming"), "Missing acceptance notice")
   detail = Nokogiri::HTML(File.read(File.join(root, "_site/publications", doc.slug, "index.html")))
-  check(detail.css('[itemprop="datePublished"], [property="article:published_time"]').empty?, "Acceptance must not imply publication")
   schema = detail.css('script[type="application/ld+json"]').map { |node| JSON.parse(node.text) }.find { |item| item["@type"] == "ScholarlyArticle" }
-  check(schema["creativeWorkStatus"] == "Accepted" && !schema.key?("datePublished"), "Incorrect accepted article structured data")
-  check(schema["author"].map { |author| author["name"] } == metadata["authors"], "Structured data lost ordered authors")
+  if metadata["authors"]
+    check(schema["author"].map { |author| author["name"] } == metadata["authors"], "Structured data lost ordered authors")
+  end
+
+  if PublicationTools.accepted_journal?(metadata)
+    check(cards.first.at(".publication-card__status").text.include?("Publication forthcoming"), "Missing acceptance notice")
+    check(detail.css('[itemprop="datePublished"], [property="article:published_time"]').empty?, "Acceptance must not imply publication")
+    check(schema["creativeWorkStatus"] == "Accepted" && !schema.key?("datePublished"), "Incorrect accepted article structured data")
+  else
+    check(!cards.first.at(".publication-card__status") && schema["creativeWorkStatus"] != "Accepted", "Stale acceptance status")
+    check(Date.iso8601(schema.fetch("datePublished")) == Date.iso8601(metadata.fetch("date").to_s), "Incorrect journal publication date")
+    if metadata["doi"]
+      doi_url = "https://doi.org/#{metadata["doi"]}"
+      check(schema["identifier"] == doi_url && cards.first.css("a").any? { |a| a["href"] == doi_url }, "Missing journal DOI")
+    end
+  end
 end
 
 puts "Journal publication checks OK: metadata, generation, categorization, and acceptance semantics."

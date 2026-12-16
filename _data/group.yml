@@ -8,6 +8,18 @@ identity:
   office: "CBIM 009"
   email: "hw689@cs.rutgers.edu"
 
+sponsors:
+  - name: "U.S. National Science Foundation"
+    support: "Research funding"
+    url: "https://www.nsf.gov/"
+    # Source: https://www.nsf.gov/themes/custom/nsf_theme/logo-200x200.png
+    logo: "/images/sponsor-nsf.png"
+  - name: "AMD University Program"
+    support: "AI & HPC Cluster computing resources"
+    url: "https://www.amd.com/en/corporate/university-program/ai-hpc-cluster.html"
+    # AMD corporate mark: https://commons.wikimedia.org/wiki/File:AMD_Logo.svg
+    logo: "/images/sponsor-amd.svg"
+
 themes:
   - title: "LLM Infrastructure"
     summary: "Training, serving, transparency, MoE routing, RL post-training, and evaluation infrastructure for large language models under real system constraints."
